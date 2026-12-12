@@ -158,11 +158,11 @@ func update_money_ui() -> void:
 	money_label.text = ("TIỀN: %d$" if is_vi() else "MONEY: %d$") % money
 
 func update_wave_ui() -> void:
-	if current_wave == max_waves:
-		wave_label.text = ("ĐỢT %d / %d" if is_vi() else "WAVE %d / %d") % [current_wave, max_waves]
+	var prefix := "ĐỢT" if is_vi() else "WAVE"
+	wave_label.text = "%s %d / %d" % [prefix, current_wave, max_waves]
+	if current_wave == 10:
 		wave_label.modulate = Color.RED
 	else:
-		wave_label.text = "WAVE %d / %d" % [current_wave, max_waves]
 		wave_label.modulate = Color.WHITE
 
 func add_money(amount: int) -> void:
