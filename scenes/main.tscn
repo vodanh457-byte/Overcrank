@@ -1,0 +1,472 @@
+[gd_scene format=3 uid="uid://y2mytx66ksx6"]
+
+[ext_resource type="Script" uid="uid://cf3xii6n7y2e5" path="res://scripts/main.gd" id="1_y6deb"]
+[ext_resource type="PackedScene" uid="uid://d1s2qs2l4umf0" path="res://scenes/enemy.tscn" id="2_og1vs"]
+[ext_resource type="PackedScene" uid="uid://clfj7oelquo0x" path="res://scenes/final_boss.tscn" id="3_2wyq8"]
+[ext_resource type="Texture2D" uid="uid://dghjufg1fpeh3" path="res://assets/sprites/damge_card.png" id="4_vxglm"]
+[ext_resource type="Texture2D" uid="uid://c2yfn43g8qudc" path="res://assets/sprites/cooling_card.png" id="5_2f3dj"]
+[ext_resource type="Texture2D" uid="uid://dqjd44s0jxjc3" path="res://assets/sprites/repair_card.png" id="6_yq6so"]
+[ext_resource type="Texture2D" uid="uid://jgev1723g6cp" path="res://assets/sprites/grass.png" id="7_fv21b"]
+[ext_resource type="FontFile" uid="uid://djqj82wde2i47" path="res://assets/fonts/PatrickHand-Regular.ttf" id="8_tel4y"]
+[ext_resource type="PackedScene" uid="uid://c852hwt7vg6n3" path="res://scenes/crank.tscn" id="9_qkpxi"]
+[ext_resource type="PackedScene" uid="uid://bt5vflmmgruph" path="res://scenes/turret.tscn" id="10_5q0nq"]
+[ext_resource type="PackedScene" uid="uid://dktrhyanjfb56" path="res://scenes/player.tscn" id="11_dgi5k"]
+[ext_resource type="Texture2D" uid="uid://c6c6dnajueqvt" path="res://assets/sprites/game_over_npc.png" id="12_j8jky"]
+[ext_resource type="AudioStream" uid="uid://bv6ahqtgoakw" path="res://assets/sounds/sfx_shoot.wav" id="13_kmb1v"]
+[ext_resource type="AudioStream" uid="uid://dp4gq56lypw4m" path="res://assets/sounds/sfx_overheat.mp3" id="14_fuf3a"]
+[ext_resource type="AudioStream" uid="uid://drwca6n0g8osr" path="res://assets/sounds/sfx_buy_card.wav" id="15_pibwh"]
+[ext_resource type="AudioStream" uid="uid://cnfu8b5f8jt7w" path="res://assets/sounds/sfx_ui_click.wav" id="16_c6pm6"]
+[ext_resource type="AudioStream" uid="uid://7kntldr5bmsy" path="res://assets/sounds/sfx_crank.mp3" id="17_5he1u"]
+[ext_resource type="AudioStream" uid="uid://qyko3adtw7av" path="res://assets/sounds/sfx_hurt.mp3" id="18_5poiv"]
+[ext_resource type="AudioStream" uid="uid://n1xd5bckukpr" path="res://assets/sounds/bgm_main.mp3" id="19_2cjbq"]
+[ext_resource type="AudioStream" uid="uid://cs8oqk3k8ffni" path="res://assets/sounds/bgm_boss.mp3" id="20_chjal"]
+[ext_resource type="AudioStream" uid="uid://b7l5a4hi033hh" path="res://assets/sounds/sfx_warning.mp3" id="21_cjqg0"]
+[ext_resource type="AudioStream" uid="uid://dw8u5vkgjgno0" path="res://assets/sounds/sfx_victory.mp3" id="22_vchkt"]
+[ext_resource type="AudioStream" uid="uid://cb7x8ftanyhpg" path="res://assets/sounds/sfx_boss_land.mp3" id="23_txyw0"]
+[ext_resource type="AudioStream" uid="uid://buh28y6fn1dii" path="res://assets/sounds/sfx_boss_roar.mp3" id="24_vc5cj"]
+[ext_resource type="AudioStream" uid="uid://phfkgjexbwjd" path="res://assets/sounds/sfx_gameover.mp3" id="25_og1vs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.8, 0.11999998, 0.11999998, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.4991824, 0.054647356, 0.05651816, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqns4"]
+bg_color = Color(0.4392157, 0.6156863, 0.8117647, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1u8w0"]
+bg_color = Color(0.14901961, 0.27450982, 0.3882353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4d7sh"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[node name="Main" type="Node2D" unique_id=83417120]
+script = ExtResource("1_y6deb")
+enemy_scene = ExtResource("2_og1vs")
+boss_scene = ExtResource("3_2wyq8")
+tex_damage = ExtResource("4_vxglm")
+tex_cooling = ExtResource("5_2f3dj")
+tex_repair = ExtResource("6_yq6so")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1511444343]
+z_index = -20
+position = Vector2(640, 360)
+texture = ExtResource("7_fv21b")
+
+[node name="WarningLayer" type="CanvasLayer" parent="." unique_id=1382547168]
+layer = 50
+
+[node name="RedFlash" type="ColorRect" parent="WarningLayer" unique_id=948932215]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="FakeWinLabel" type="Label" parent="WarningLayer" unique_id=2090186594]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 493.0
+offset_top = 218.0
+offset_right = -481.0
+offset_bottom = -365.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0.6313726, 0.62352943, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 100
+
+[node name="VictoryLabel" type="Label" parent="WarningLayer" unique_id=1490682597]
+visible = false
+z_index = 100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -351.0
+offset_top = -136.0
+offset_right = 351.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0.630403, 0.6218442, 1.92523e-07, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 200
+text = "VICTORY!"
+
+[node name="BlackFlash" type="ColorRect" parent="WarningLayer" unique_id=1067411566]
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="ReturnLabel" type="Label" parent="WarningLayer" unique_id=1928947703]
+z_index = 100
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -80.0
+offset_right = 20.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 32
+
+[node name="Gameplay" type="Node" parent="." unique_id=1854791612]
+
+[node name="Crank" parent="Gameplay" unique_id=1606850313 instance=ExtResource("9_qkpxi")]
+position = Vector2(1037, 534)
+
+[node name="Turret" parent="Gameplay" unique_id=44797820 instance=ExtResource("10_5q0nq")]
+position = Vector2(640, 647)
+
+[node name="SpawnTimer" type="Timer" parent="Gameplay" unique_id=292596325]
+wait_time = 1.5
+autostart = true
+
+[node name="WaveTimer" type="Timer" parent="Gameplay" unique_id=665937182]
+wait_time = 15.0
+autostart = true
+
+[node name="Player" parent="Gameplay" unique_id=1966373488 instance=ExtResource("11_dgi5k")]
+visible = false
+position = Vector2(642, 326)
+
+[node name="UI" type="Node" parent="." unique_id=1904707167]
+
+[node name="MoneyLabel" type="Label" parent="UI" unique_id=2068880630]
+offset_left = 11.0
+offset_top = 666.0
+offset_right = 49.0
+offset_bottom = 721.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 40
+text = "0$"
+
+[node name="WaveLabel" type="Label" parent="UI" unique_id=1994661741]
+offset_left = 550.0
+offset_right = 729.0
+offset_bottom = 55.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 40
+text = "WAVE 1 / 11"
+
+[node name="CardPanel" type="Panel" parent="UI" unique_id=51561349]
+process_mode = 2
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 409.0
+offset_top = 157.0
+offset_right = 875.0
+offset_bottom = 396.0
+
+[node name="Card1" type="TextureButton" parent="UI/CardPanel" unique_id=351947957]
+process_mode = 2
+layout_mode = 0
+offset_left = -18.0
+offset_right = 128.0
+offset_bottom = 238.0
+texture_normal = ExtResource("4_vxglm")
+
+[node name="PriceLabel" type="Label" parent="UI/CardPanel/Card1" unique_id=1742543259]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31506848
+anchor_top = 0.6806723
+anchor_right = 0.6917808
+anchor_bottom = 0.8193277
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Card2" type="TextureButton" parent="UI/CardPanel" unique_id=1418783811]
+process_mode = 2
+layout_mode = 0
+offset_left = 338.0
+offset_right = 484.0
+offset_bottom = 238.0
+texture_normal = ExtResource("5_2f3dj")
+
+[node name="PriceLabel" type="Label" parent="UI/CardPanel/Card2" unique_id=936387029]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31506848
+anchor_top = 0.6680672
+anchor_right = 0.6917808
+anchor_bottom = 0.8067227
+offset_top = 5.5
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Card3" type="TextureButton" parent="UI/CardPanel" unique_id=390315595]
+process_mode = 2
+layout_mode = 0
+offset_left = 160.0
+offset_right = 306.0
+offset_bottom = 238.0
+texture_normal = ExtResource("6_yq6so")
+
+[node name="PriceLabel" type="Label" parent="UI/CardPanel/Card3" unique_id=938419782]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3219178
+anchor_top = 0.68487394
+anchor_right = 0.69863015
+anchor_bottom = 0.8235294
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BtnSkip" type="Button" parent="UI/CardPanel" unique_id=789507838]
+texture_filter = 1
+layout_mode = 0
+offset_left = 193.0
+offset_top = 246.0
+offset_right = 270.0
+offset_bottom = 296.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4c57u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_efxa6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4c57u")
+text = "SKIP"
+icon_alignment = 1
+
+[node name="EndPanel" type="Panel" parent="UI" unique_id=633287679]
+process_mode = 2
+visible = false
+z_index = 10
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1286.0
+offset_bottom = 723.0
+
+[node name="EndLabel" type="Label" parent="UI/EndPanel" unique_id=1184674310]
+layout_mode = 0
+offset_left = 847.0
+offset_top = 189.0
+offset_right = 1064.0
+offset_bottom = 271.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 60
+
+[node name="BtnRestart" type="Button" parent="UI/EndPanel" unique_id=1981958205]
+z_index = 10
+layout_mode = 0
+offset_left = 531.0
+offset_top = 610.0
+offset_right = 743.0
+offset_bottom = 687.0
+pivot_offset = Vector2(212, 38.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hqns4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1u8w0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hqns4")
+text = "PLAY AGAIN"
+
+[node name="NPCSprite" type="TextureRect" parent="UI/EndPanel" unique_id=1011855672]
+layout_mode = 0
+offset_left = -43.0
+offset_top = 173.0
+offset_right = 548.0
+offset_bottom = 723.0
+texture = ExtResource("12_j8jky")
+
+[node name="DialogBox" type="Panel" parent="UI/EndPanel" unique_id=1095096824]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 184.0
+offset_right = 637.0
+offset_bottom = 411.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4d7sh")
+
+[node name="NPCDialogLabel" type="Label" parent="UI/EndPanel/DialogBox" unique_id=2125002098]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=154187864]
+offset_left = 9.0
+offset_top = 619.0
+offset_right = 127.0
+offset_bottom = 674.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="UI" unique_id=336114175]
+visible = false
+offset_left = 219.0
+offset_top = 553.0
+offset_right = 378.0
+offset_bottom = 624.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_tel4y")
+theme_override_font_sizes/font_size = 40
+text = "X1 COMBO"
+
+[node name="ComboBar" type="ColorRect" parent="UI/ComboLabel" unique_id=1031936045]
+layout_mode = 0
+offset_top = 51.0
+offset_right = 157.0
+offset_bottom = 55.0
+
+[node name="BossHPBar" type="ProgressBar" parent="UI" unique_id=751007357]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 113.0
+offset_top = 58.0
+offset_right = -115.0
+offset_bottom = 85.0
+grow_horizontal = 2
+show_percentage = false
+
+[node name="Audio" type="Node" parent="." unique_id=2089492020]
+
+[node name="SfxShoot" type="AudioStreamPlayer" parent="Audio" unique_id=641398066]
+stream = ExtResource("13_kmb1v")
+volume_db = -6.0
+
+[node name="SfxOverheat" type="AudioStreamPlayer" parent="Audio" unique_id=1395914121]
+stream = ExtResource("14_fuf3a")
+pitch_scale = 1.3
+
+[node name="SfxBuy" type="AudioStreamPlayer" parent="Audio" unique_id=1880580523]
+process_mode = 3
+stream = ExtResource("15_pibwh")
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="Audio" unique_id=442864385]
+process_mode = 3
+stream = ExtResource("16_c6pm6")
+
+[node name="SfxCrank" type="AudioStreamPlayer" parent="Audio" unique_id=416604686]
+stream = ExtResource("17_5he1u")
+volume_db = -20.0
+max_polyphony = 6
+
+[node name="SfxHurt" type="AudioStreamPlayer" parent="Audio" unique_id=1990296654]
+stream = ExtResource("18_5poiv")
+max_polyphony = 6
+
+[node name="BGM" type="AudioStreamPlayer" parent="Audio" unique_id=172298428]
+process_mode = 3
+stream = ExtResource("19_2cjbq")
+volume_db = -15.0
+autoplay = true
+
+[node name="BossBGM" type="AudioStreamPlayer" parent="Audio" unique_id=1108315258]
+process_mode = 3
+stream = ExtResource("20_chjal")
+volume_db = -15.0
+
+[node name="SfxAlarm" type="AudioStreamPlayer" parent="Audio" unique_id=1115162441]
+stream = ExtResource("21_cjqg0")
+
+[node name="SfxVictory" type="AudioStreamPlayer" parent="Audio" unique_id=1464813411]
+stream = ExtResource("22_vchkt")
+
+[node name="SfxBossLand" type="AudioStreamPlayer" parent="Audio" unique_id=530775180]
+stream = ExtResource("23_txyw0")
+volume_db = -6.0
+
+[node name="SfxBossRoar" type="AudioStreamPlayer" parent="Audio" unique_id=145183091]
+stream = ExtResource("24_vc5cj")
+volume_db = -6.0
+
+[node name="SfxGameOver" type="AudioStreamPlayer" parent="Audio" unique_id=453977795]
+process_mode = 3
+stream = ExtResource("25_og1vs")
+
+[connection signal="timeout" from="Gameplay/SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Gameplay/WaveTimer" to="." method="_on_wave_timer_timeout"]
+[connection signal="pressed" from="UI/CardPanel/BtnSkip" to="." method="_on_btn_next_wave_pressed"]
+[connection signal="pressed" from="UI/EndPanel/BtnRestart" to="." method="_on_btn_restart_pressed"]

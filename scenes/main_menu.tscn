@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://cvqnlkbhe5ihi"]
+
+[ext_resource type="Script" uid="uid://cpm3e5fi2ndar" path="res://scripts/main_menu.gd" id="1_f2xsc"]
+[ext_resource type="Texture2D" uid="uid://jgev1723g6cp" path="res://assets/sprites/grass.png" id="2_v71do"]
+[ext_resource type="FontFile" uid="uid://djqj82wde2i47" path="res://assets/fonts/PatrickHand-Regular.ttf" id="3_xmmar"]
+[ext_resource type="AudioStream" uid="uid://cfk557hyf4pyi" path="res://assets/sounds/bgm_menu.mp3" id="4_f2xsc"]
+[ext_resource type="Texture2D" uid="uid://bs38xaha70tji" path="res://assets/sprites/pivot_handle.png" id="5_ej4af"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
+bg_color = Color(0.44032753, 0.61509335, 0.81026566, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(0.14901961, 0.27450982, 0.3882353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
+bg_color = Color(0.4392157, 0.6156863, 0.8117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+bg_color = Color(0.14807129, 0.27437162, 0.3865814, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
+bg_color = Color(0.14807129, 0.27437162, 0.3865814, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbmy8"]
+bg_color = Color(0.4392157, 0.6156863, 0.8117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.22227508, 0.33611223, 0.3263621, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.06469657, 0.06469653, 0.06469646, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oa1go"]
+atlas = ExtResource("5_ej4af")
+region = Rect2(71, 0, 146, 67)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbmy8"]
+atlas = ExtResource("5_ej4af")
+region = Rect2(0, 0, 200, 67)
+
+[node name="MainMenu" type="Control" unique_id=330377826]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f2xsc")
+main_game_path = "uid://y2mytx66ksx6"
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1951313809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_v71do")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=685698867]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.5
+offset_top = -160.5
+offset_right = 290.5
+offset_bottom = -23.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("3_xmmar")
+theme_override_font_sizes/font_size = 100
+text = "VERCRANK!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1277575527]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.5
+offset_top = -28.0
+offset_right = 50.5
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayBtn" type="Button" parent="VBoxContainer" unique_id=11232761]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_xmmar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dd4i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5dd4i")
+text = "PLAY"
+
+[node name="SettingsBtn" type="Button" parent="VBoxContainer" unique_id=894405930]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_xmmar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_jk1qb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oa1go")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbmy8")
+text = "SETTINGS"
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=52005900]
+visible = false
+layout_mode = 0
+offset_left = 521.0
+offset_top = 455.0
+offset_right = 761.0
+offset_bottom = 546.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bqqt6")
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel" unique_id=1648145792]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 20.0
+offset_right = 202.0
+offset_bottom = 36.0
+step = 0.05
+
+[node name="CloseSettingsBtn" type="Button" parent="SettingsPanel" unique_id=120593553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30357143
+anchor_top = 1.0769234
+anchor_right = 0.6785714
+anchor_bottom = 1.472528
+theme_override_fonts/font = ExtResource("3_xmmar")
+theme_override_font_sizes/font_size = 20
+text = "CLOSE"
+metadata/_edit_use_anchors_ = true
+
+[node name="VolumeLabel" type="Label" parent="SettingsPanel" unique_id=1922789082]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_top = 4.0
+offset_right = 25.0
+offset_bottom = 26.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_xmmar")
+text = "VOLUME"
+
+[node name="LanguageLabel" type="Label" parent="SettingsPanel" unique_id=2070395323]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -14.5
+offset_right = 31.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_xmmar")
+text = "LANGUAGE"
+
+[node name="LangBtn" type="Button" parent="SettingsPanel" unique_id=257718663]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -39.0
+offset_right = 8.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_xmmar")
+
+[node name="MenuBGM" type="AudioStreamPlayer" parent="." unique_id=760834885]
+process_mode = 3
+stream = ExtResource("4_f2xsc")
+volume_db = -6.0
+autoplay = true
+
+[node name="PivotHandle" type="Sprite2D" parent="." unique_id=1638459389]
+position = Vector2(767.3917, 272)
+scale = Vector2(1.7587918, 1.380597)
+texture = SubResource("AtlasTexture_oa1go")
+
+[node name="PivotHandle2" type="Sprite2D" parent="." unique_id=1348730010]
+position = Vector2(506.12164, 272.25)
+scale = Vector2(1.3882182, 1.3805971)
+texture = SubResource("AtlasTexture_tbmy8")

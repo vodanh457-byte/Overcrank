@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://clfj7oelquo0x"]
+
+[ext_resource type="Script" uid="uid://da65k0h2iv1dm" path="res://scripts/final_boss.gd" id="1_uc5mt"]
+[ext_resource type="PackedScene" uid="uid://btq803717sggt" path="res://scenes/boss_bullet.tscn" id="2_gu5vo"]
+[ext_resource type="Texture2D" uid="uid://dnei1xtmv608d" path="res://assets/sprites/boss_cannon.png" id="3_ud6ed"]
+[ext_resource type="Texture2D" uid="uid://svk26e4mlf8a" path="res://assets/sprites/boss.png" id="4_1sdr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(134, 135)
+
+[node name="FinalBoss" type="Area2D" unique_id=13471238]
+script = ExtResource("1_uc5mt")
+boss_bullet_scene = ExtResource("2_gu5vo")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=1164574750]
+scale = Vector2(3.90625, 3.90625)
+texture = ExtResource("4_1sdr7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2088578236]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="CannonsPivot" type="Node2D" parent="." unique_id=287391562]
+
+[node name="CannonsSprite" type="Sprite2D" parent="CannonsPivot" unique_id=1889223853]
+scale = Vector2(3.7208905, 3.72089)
+texture = ExtResource("3_ud6ed")

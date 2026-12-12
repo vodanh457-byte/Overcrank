@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c852hwt7vg6n3"]
+
+[ext_resource type="Script" uid="uid://b54a8t3tc7s5a" path="res://scripts/crank.gd" id="1_66x42"]
+[ext_resource type="Texture2D" uid="uid://bs38xaha70tji" path="res://assets/sprites/pivot_handle.png" id="2_ak333"]
+[ext_resource type="Texture2D" uid="uid://dr8p2cljbfr4r" path="res://assets/sprites/pivot_base.png" id="3_387xp"]
+[ext_resource type="Texture2D" uid="uid://o32wht5m7jy3" path="res://assets/sprites/gauge_bg.png" id="4_dtrl4"]
+[ext_resource type="Texture2D" uid="uid://cgmtkabvf3pi5" path="res://assets/sprites/needle.png" id="5_387xp"]
+
+[node name="Crank" type="Node2D" unique_id=1606850313]
+script = ExtResource("1_66x42")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1180548772]
+
+[node name="Handle" type="Sprite2D" parent="Pivot" unique_id=525426228]
+z_index = 5
+position = Vector2(0, -96)
+rotation = 1.5707964
+texture = ExtResource("2_ak333")
+
+[node name="RedKnob" type="Marker2D" parent="Pivot" unique_id=363452821]
+position = Vector2(-1, -195)
+
+[node name="LevelLabel" type="Label" parent="." unique_id=2091834526]
+offset_left = -67.0
+offset_top = 137.0
+offset_right = 71.0
+offset_bottom = 209.0
+
+[node name="Base" type="Sprite2D" parent="." unique_id=340683800]
+texture = ExtResource("3_387xp")
+
+[node name="GaugeBg" type="Sprite2D" parent="." unique_id=1240094800]
+position = Vector2(133, 75)
+scale = Vector2(1.6785715, 1.6785715)
+texture = ExtResource("4_dtrl4")
+
+[node name="Needle" type="Sprite2D" parent="GaugeBg" unique_id=737806048]
+position = Vector2(0, 11)
+texture = ExtResource("5_387xp")
+offset = Vector2(0, -22)

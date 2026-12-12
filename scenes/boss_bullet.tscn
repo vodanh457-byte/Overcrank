@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://btq803717sggt"]
+
+[ext_resource type="Script" uid="uid://gnkeasbytepg" path="res://scripts/boss_bullet.gd" id="1_plvy3"]
+[ext_resource type="Texture2D" uid="uid://cchins1eedjlm" path="res://assets/sprites/boss_bullet.png" id="2_plvy3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(32, 32)
+
+[node name="BossBullet" type="Area2D" unique_id=1259992719]
+script = ExtResource("1_plvy3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1084501791]
+texture = ExtResource("2_plvy3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382490424]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

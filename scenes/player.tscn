@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dktrhyanjfb56"]
+
+[ext_resource type="Script" uid="uid://fhtdms2xcgtp" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://dtnldt6hxqvnj" path="res://scenes/bullet.tscn" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://dqyq0abg6t2al" path="res://assets/sprites/player.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://ngy754wrlel5" path="res://assets/sprites/gun.png" id="3_dqkch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(24, 40)
+
+[node name="Player" type="CharacterBody2D" unique_id=1966373488]
+script = ExtResource("1_g2els")
+bullet_scene = ExtResource("2_dqkch")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1010429525]
+texture = ExtResource("2_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130431029]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_8vrlf")
+
+[node name="GunPivot" type="Node2D" parent="." unique_id=413704050]
+
+[node name="Sprite2D" type="Sprite2D" parent="GunPivot" unique_id=326630282]
+position = Vector2(45, -2)
+texture = ExtResource("3_dqkch")
+
+[node name="Muzzle" type="Marker2D" parent="GunPivot" unique_id=1314852304]
+position = Vector2(63, -8)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1206567650]
+wait_time = 0.25
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
